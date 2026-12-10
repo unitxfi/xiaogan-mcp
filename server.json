@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.unitxfi/xiaogan",
+  "title": "Sensum (Xiaogan) — Financial Truth, 10K Portfolio & 8ms Chip PDN MCP",
+  "description": "Zero-lookahead PIT financial, Polymarket & Phi-GDI decision MCP: 40 tools (9 core), SEC XBRL/Form 4/8-K/13F, 10K-asset Phi-GDI portfolio & 8ms chip PDN solvers.",
+  "version": "9.4.0",
+  "websiteUrl": "https://sensumai.org",
+  "repository": {
+    "url": "https://github.com/unitxfi/xiaogan-mcp",
+    "source": "github",
+    "id": "1486687058"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://sensumai.org/mcp?ch=official-registry"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://sensumai.org/mcp?profile=core&ch=official-registry"
+    }
+  ]
+}

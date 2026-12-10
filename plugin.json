@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "xiaogan",
+  "displayName": "Sensum (Xiaogan)",
+  "version": "9.4.0",
+  "description": "Zero-lookahead Point-in-Time financial & physical decision MCP: 40 tools (9 core), SEC EDGAR XBRL/Form 4/8-K/13F, live Polymarket mutex & dislocation scanner, 10K-asset Phi-GDI portfolio optimizer, and 8ms chip 2.5D PDN solver.",
+  "logo": "assets/logo-400.png",
+  "suggestedPrompts": [
+    "Optimize a $500K multi-asset portfolio across 10,257 global instruments while auto-excluding Sensum active red-card stocks",
+    "Solve a high-density AI accelerator power-delivery design (46W, 88C Tj, <=22mV IR-drop) with deterministic physics verification via solve_chip_pdn",
+    "Audit recent 30-day SEC Form 4 XML insider sales, 10-K risk factor redline diffs, and Polymarket combo correlation"
+  ],
+  "author": {
+    "name": "Sensum",
+    "url": "https://sensumai.org"
+  },
+  "homepage": "https://sensumai.org",
+  "repository": "https://github.com/unitxfi/xiaogan-mcp"
+}

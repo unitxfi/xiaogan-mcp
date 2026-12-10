@@ -1,0 +1,30 @@
+{
+  "name": "xiaogan-mcp",
+  "version": "9.4.0",
+  "type": "module",
+  "bin": {
+    "sensum-mcp": "./bin/sensum-mcp-stdio.mjs"
+  },
+  "private": true,
+  "description": "Zero-lookahead Point-in-Time financial, Polymarket & Phi-GDI decision MCP with 40 tools (9 core profile): SEC EDGAR XBRL + Form 4 XML + 10-K/8-K/13F deep diff, Polymarket live combo/dislocation scanner, 10K-asset Phi-GDI portfolio optimizer, and 8ms High-Density 2.5D chip PDN solver.",
+  "homepage": "https://sensumai.org",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/unitxfi/xiaogan-mcp.git"
+  },
+  "license": "MIT",
+  "author": "Sensum <hello@sensumai.org>",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "finance",
+    "portfolio-optimization",
+    "polymarket",
+    "sec-xbrl",
+    "form-4",
+    "chip-pdn",
+    "eda",
+    "fact-checking",
+    "ai-agents"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "name": "Xiaogan MCP — Hourly Financial Risk & Rumor Shock Sentinel",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 1 }]
+        }
+      },
+      "id": "cron-hourly",
+      "name": "Every Hour",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://sensumai.org/mcp?ch=n8n&skill=n8n-risk-sentinel",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"batch_risk_gate\",\n    \"arguments\": {\n      \"symbols\": [\"NVDA\", \"AVGO\", \"TSM\", \"AAPL\", \"BTC\", \"ETH\", \"600519\", \"0700.HK\"],\n      \"detail_level\": \"compact\"\n    }\n  }\n}",
+        "options": { "timeout": 25000 }
+      },
+      "id": "mcp-batch-gate",
+      "name": "Xiaogan Batch Risk Gate (Zero-Auth MCP)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const sc = $input.first().json?.result?.structuredContent || {};\nconst items = sc.items || sc.results || [];\nconst alerts = items.filter((it) => ['RED', 'YELLOW'].includes(String(it.risk_light || '').toUpperCase()));\nreturn alerts.map((a) => ({ json: a }));"
+      },
+      "id": "filter-alerts",
+      "name": "Filter RED / YELLOW Alerts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://sensumai.org/mcp?ch=n8n&skill=n8n-shock-verify",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/call\",\n  \"params\": {\n    \"name\": \"sensum_shock_verify\",\n    \"arguments\": {\n      \"asset\": \"{{ $json.symbol || $json.xg_id }}\"\n    }\n  }\n}",
+        "options": { "timeout": 25000 }
+      },
+      "id": "mcp-shock-verify",
+      "name": "Xiaogan Market Physics Shock Verify",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1000, 300]
+    }
+  ],
+  "connections": {
+    "Every Hour": {
+      "main": [[{ "node": "Xiaogan Batch Risk Gate (Zero-Auth MCP)", "type": "main", "index": 0 }]]
+    },
+    "Xiaogan Batch Risk Gate (Zero-Auth MCP)": {
+      "main": [[{ "node": "Filter RED / YELLOW Alerts", "type": "main", "index": 0 }]]
+    },
+    "Filter RED / YELLOW Alerts": {
+      "main": [[{ "node": "Xiaogan Market Physics Shock Verify", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "description": "Zero-auth hourly risk-light & physical market shock sentinel powered by Xiaogan (Sensum) MCP by UnitX (https://sensumai.org). Connect Telegram, Slack, Discord, or Feishu to the final node."
+  }
+}

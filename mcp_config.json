@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "xiaogan": {
+      "serverUrl": "https://sensumai.org/mcp?ch=antigravity"
+    }
+  }
+}
